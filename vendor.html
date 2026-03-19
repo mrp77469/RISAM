@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendor Ledger</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Vendor Ledger</h1>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+    <main>
+        <input type="text" id="vendorName" placeholder="Vendor Name">
+        <input type="number" id="vendorAmount" placeholder="Amount">
+        <button id="addVendor">Add Entry</button>
+
+        <ul id="vendorList"></ul>
+    </main>
+
+    <script>
+        let vendors = JSON.parse(localStorage.getItem('vendors')) || [];
+        const vendorList = document.getElementById('vendorList');
+
+        function displayVendors(){
+            vendorList.innerHTML = '';
+            vendors.forEach(v=>{
+                const li = document.createElement('li');
+                li.textContent = `${v.name} => ${v.amount} PKR`;
+                vendorList.appendChild(li);
+            });
+        }
+
+        document.getElementById('addVendor').addEventListener('click', ()=>{
+            const name = document.getElementById('vendorName').value;
+            const amount = Number(document.getElementById('vendorAmount').value);
+            if(name && amount){
+                vendors.push({name, amount});
+                localStorage.setItem('vendors', JSON.stringify(vendors));
+                displayVendors();
+            }
+        });
+
+        displayVendors();
+    </script>
+</body>
+</html>

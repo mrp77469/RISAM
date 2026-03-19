@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RISAM POS</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>POS System</h1>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main>
+        <section class="pos">
+            <div class="products">
+                <h2>Products</h2>
+                <input type="text" id="productSearch" placeholder="Search product">
+                <ul id="productList">
+                    <!-- Products will load here -->
+                </ul>
+            </div>
+
+            <div class="cart">
+                <h2>Cart</h2>
+                <ul id="cartList"></ul>
+                <p>Total: <span id="cartTotal">0</span> PKR</p>
+                <button id="checkoutBtn">Checkout & Generate Invoice</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/pos.js"></script>
+</body>
+</html>

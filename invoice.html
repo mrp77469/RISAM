@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice</title>
+    <link rel="stylesheet" href="css/invoice.css">
+</head>
+<body>
+    <header>
+        <h1>Invoice</h1>
+        <a href="dashboard.html">Back to Dashboard</a>
+    </header>
+
+    <main>
+        <div id="invoiceContent">
+            <h2>RISAM POS Invoice</h2>
+            <ul id="invoiceList"></ul>
+            <p>Total: <span id="invoiceTotal">0</span> PKR</p>
+            <button id="downloadPDF">Download PDF</button>
+        </div>
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="js/invoice.js"></script>
+</body>
+</html>
